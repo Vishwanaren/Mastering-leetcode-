@@ -1,16 +1,14 @@
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
-        unordered_map<int,int>map;
+        vector<int>pos(1000001);
         for(int i=0;i<nums.size();i++){
-            map[nums[i]]=i;
+            pos[nums[i]]=i;
         }
-        for(int i=0;i<operations.size();i++){
-            if(map.contains(operations[i][0])){
-                nums[map[operations[i][0]]]=operations[i][1];
-                map[operations[i][1]]=map[operations[i][0]];
-                map.erase(operations[i][0]);
-            }
+        for(auto& op:operations){
+            int index=pos[op[0]];
+            nums[index]=op[1];
+            pos[op[1]]=index;
         }
         return nums;
     }
