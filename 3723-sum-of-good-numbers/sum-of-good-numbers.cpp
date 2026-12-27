@@ -1,0 +1,16 @@
+class Solution {
+public:
+    int sumOfGoodNumbers(vector<int>& nums, int k) {
+        int n=nums.size();
+        int sum=0;
+        for(int i=0;i<n;i++){
+            bool leftOk=(i-k<0)||(nums[i]>nums[i-k]);
+            bool rightOk=(i+k>=n)||(nums[i]>nums[i+k]);
+
+            if(leftOk && rightOk){
+                sum+=nums[i];
+            }
+        }
+        return sum;
+    }
+};
