@@ -5,10 +5,8 @@ public:
         vector<int>ans;
         for(int x:nums){
             freq[x]++;
-        }
-        for(int i=0;i<=100;i++){
-            if(freq[i]==2){
-                ans.push_back(i);
+            if(freq[x]==2){
+                ans.push_back(x);
             }
         }
         return ans;
